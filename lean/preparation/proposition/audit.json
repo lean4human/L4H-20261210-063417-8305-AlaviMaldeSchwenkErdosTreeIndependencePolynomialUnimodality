@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-vertex case fails the connectedness premise of IsTree. A one-vertex graph is included and has coefficients (1, 1).",
+      "clause": "finite-tree-domain",
+      "conclusion": "The remainder of the target requires a peak in the coefficient list of every tree in this domain.",
+      "definitions": "Fin n has exactly n elements. SimpleGraph supplies symmetric, irreflexive adjacency, representing finite simple undirected graphs here.",
+      "dependencies": "The graph domain is provided by Mathlib SimpleGraph on Fin n. Classical decidability supplies the adjacency instance for any relabelled graph.",
+      "hypotheses": "The consequent is required under T.IsTree. Decidable adjacency makes enumeration of the independent sets available.",
+      "nonvacuity": "Any finite tree can be relabelled by a bijection with Fin n. Transport along the bijection preserves adjacency and independent-set sizes and counts.",
+      "quantifiers": "The graph binders quantify over every natural vertex count n and every simple graph T on Fin n, before any peak is selected.",
+      "scope_and_credit": "The entire class of finite simple trees is considered in the §1 conjecture, which credits Alavi, Malde, Schwenk, and Erdős through [1].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is acyclic and connected and satisfies IsTree. The zero-vertex graph has no vertex and fails connectedness.",
+      "clause": "tree-hypothesis",
+      "conclusion": "Each graph satisfying the premise is required to have a unimodal independent-set coefficient sequence.",
+      "definitions": "Mathlib IsTree combines connectedness and acyclicity. Connectedness includes nonemptiness, and SimpleGraph provides simple undirected adjacency.",
+      "dependencies": "The Acyclic import supplies the IsTree predicate on Mathlib simple graphs.",
+      "hypotheses": "The sole graph-theoretic premise is that T is a tree. Rootedness, a pattern family and degree restrictions are unnecessary.",
+      "nonvacuity": "A simple path on any positive number of vertices satisfies the tree hypothesis, including the one-vertex graph.",
+      "quantifiers": "The tree predicate applies to each universally quantified graph T before the existential assertion about its coefficients.",
+      "scope_and_credit": "The §1 conjecture uses the usual tree class. The rooted patterns of §2 belong to the later constructions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 only the empty set contributes, giving a 0 = 1. Cardinalities above indepNum have zero count.",
+      "clause": "coefficient-count",
+      "conclusion": "Both branches compare coefficients for the same tree and adjacent cardinalities, with a k the coefficient of x to the power k.",
+      "definitions": "The elements of T.indepSetFinset k are precisely the k-element independent vertex sets. Taking its cardinality gives their count.",
+      "dependencies": "The Clique import supplies indepSetFinset, and Finset.card counts its elements without multiplicity.",
+      "hypotheses": "The finite vertex type and decidable adjacency allow the finset to enumerate exactly the sets having no internal adjacent pair.",
+      "nonvacuity": "Every tree has the empty independent set, and nonempty trees have a singleton independent set.",
+      "quantifiers": "For each quantified tree, the local function a is defined at every natural independent-set size k.",
+      "scope_and_credit": "This is the standard independent-set coefficient convention used for I(G; x) in §2 on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An adjacent comparison at index indepNum − 1 reaches the leading coefficient. The zero tail after the degree is outside the displayed list.",
+      "clause": "independence-number",
+      "conclusion": "The Lean proposition compares the coefficient list ending at indepNum. The displayed polynomial is the generating polynomial for this list.",
+      "definitions": "The independence number is the maximum cardinality of an independent set. A set of that size gives a positive coefficient at that degree.",
+      "dependencies": "The Clique import supplies indepNum alongside the finite independent-set enumeration on the same graph.",
+      "hypotheses": "The graph has finitely many vertices, which bounds the independent-set sizes. The empty set guarantees that size zero is attained.",
+      "nonvacuity": "Every tree has a singleton independent set and an independent set of maximum size, so the leading term is present at degree at least one.",
+      "quantifiers": "Each tree uses its own independence number to bound both the peak and the descending comparison indices.",
+      "scope_and_credit": "The opening paragraph of §2, p. 1, explicitly identifies the degree of I(G; x) with the independence number α(G).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds admit p = 0 and p = indepNum, leaving the increasing or decreasing comparison range empty, respectively.",
+      "clause": "peak-index",
+      "conclusion": "The same bounded p witnesses both the weakly increasing and weakly decreasing portions. A plateau can permit several choices.",
+      "definitions": "The natural-number p represents a nonnegative integer index between zero and T.indepNum, inclusive.",
+      "dependencies": "The natural-number type gives the zero lower bound and indepNum gives the upper bound for the same tree.",
+      "hypotheses": "The tree premise is already assumed, and p ≤ T.indepNum constrains the peak to the coefficient range.",
+      "nonvacuity": "For the one-vertex tree, degree one and coefficients (1, 1) allow either zero or one as the peak.",
+      "quantifiers": "A single peak is chosen separately for each tree. Its existential quantifier scopes over both universal comparisons.",
+      "scope_and_credit": "The peak expresses weak unimodality in the §1 conjecture on the full coefficient list described in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If p = 0 there are no indices in this branch. Otherwise k = p − 1 compares the preceding coefficient with the peak.",
+      "clause": "weak-increase",
+      "conclusion": "The comparison a k ≤ a (k + 1) makes coefficients weakly increasing through p and permits equal adjacent coefficients.",
+      "definitions": "The two terms are independent-set counts at sizes k and k + 1 for the same tree.",
+      "dependencies": "The inequality uses the natural successor and order and the independent-set cardinalities supplied by the local coefficient function.",
+      "hypotheses": "The bound k < p together with p ≤ indepNum ensures k + 1 is at most the degree.",
+      "nonvacuity": "For the one-vertex tree with p = 1, k = 0 gives the comparison between the two equal coefficients.",
+      "quantifiers": "For the chosen tree and peak, every natural k < p is tested, which is every integer with 0 ≤ k < p.",
+      "scope_and_credit": "This is the increasing half of the same unimodality assertion in §1, using the degree convention from §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When p equals indepNum there are no such comparisons. At p = 0 this branch covers every adjacent pair through the degree.",
+      "clause": "weak-decrease",
+      "conclusion": "Lean writes a (k + 1) ≤ a k, which is the displayed a_k(T) ≥ a_{k+1}(T), allowing equality.",
+      "definitions": "The terms a k and a (k + 1) still denote the adjacent independent-set counts for T.",
+      "dependencies": "Natural order, indepNum and the local coefficient function specify all indices and comparisons in the branch.",
+      "hypotheses": "The lower bound starts comparisons at the peak, and the upper bound keeps the next coefficient within the polynomial degree.",
+      "nonvacuity": "Whenever p < indepNum the pair at k = p is actually checked. For a one-vertex tree with p = 0 it is 1 ≤ 1.",
+      "quantifiers": "For the same chosen tree and peak, every natural k with p ≤ k < T.indepNum is tested.",
+      "scope_and_credit": "This completes the unimodality assertion of §1. The strict determinant violations in §4 address the stronger log-concavity property.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6950d678711f9f30a1a6f9a1c1598ad58b1c5248239f1a9d80fb2bfb8cf84054",
+  "repository": "lean4human/L4H-20261210-063417-8305-AlaviMaldeSchwenkErdosTreeIndependencePolynomialUnimodality",
+  "reviewer_operation": "site-review-IPq4XvBcmOXgTYP4Qzv38FMHrH2eCnxgb8STMSJ7dgQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The §1 opening on p. 1 recalls unimodality for all trees with attribution to reference [1] on p. 13. Section 2 fixes the degree at the independence number. The manuscript makes the resulting coefficient-list property explicit. The audit covers the finite simple graph domain, the tree predicate, every independent-set count including the empty set, the degree, and the same bounded peak in both adjacent comparisons. Relabelling by a bijection to Fin n preserves all graph properties and counts used here. The two nonnegative index ranges, weak comparisons and their endpoint cases agree. The stronger log-concavity questions in the preprint have distinct statements.",
+  "source_digest": "d4930d36728e72e52e738c742df1831d48cd8d90568c8efc459254285a389bf8",
+  "target_id": "proposition"
+}
