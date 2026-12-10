@@ -24,6 +24,30 @@
           "value": "猜想问的是，每一棵有限树的独立顶点集计数按集合大小排列后，是否在某个下标之前单调不减、之后单调不增。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph fails the tree predicate. The singleton has coefficients (1, 1). A peak at an endpoint leaves its corresponding comparison range empty.",
+        "correspondence": {
+          "conclusion": "Every such tree has a coefficient index up to which the list is weakly increasing and after which it is weakly decreasing through the degree.",
+          "correspondence": "Lean uses indepSetFinset and its cardinality for the coefficients, indepNum for the degree and one bounded peak for both adjacent comparisons.",
+          "definitions": "The coefficient of x to degree k counts independent vertex sets of size k. The constant coefficient is one and the degree is the independence number.",
+          "hypotheses": "T is finite, simple, undirected, nonempty, connected and acyclic. Relabelling its finite vertex set by Fin n preserves all conditions.",
+          "reviewer": "site-review-IPq4XvBcmOXgTYP4Qzv38FMHrH2eCnxgb8STMSJ7dgQ",
+          "scope": "The frozen target covers the general unimodality conjecture credited to reference [1]. The consecutive violations studied later in the paper concern log-concavity.",
+          "source_statement": "The opening of §1, p. 1 of arXiv:2603.14204v1 recalls the conjecture that independence polynomials of trees are unimodal, citing [1]."
+        },
+        "dependencies": "The Acyclic and Clique Mathlib imports supply tree structure, the independent-set finsets and the independence number.",
+        "domains": "Graphs have vertex type Fin n for arbitrary natural n, and the index and count variables are natural numbers.",
+        "evidence": {
+          "audit_sha256": "91228242d383ac44d71f162b0069f1d797a70768edeb75b6425d02fc3e219aea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6950d678711f9f30a1a6f9a1c1598ad58b1c5248239f1a9d80fb2bfb8cf84054"
+        },
+        "nonvacuity": "Every path with at least one vertex satisfies the tree premise. Relabelling an arbitrary finite tree preserves independent sets and their sizes.",
+        "preparer": "site-publication-88edaa2e413ea01d5398d8920df0978a4f87ca9f",
+        "reviewer": "site-review-IPq4XvBcmOXgTYP4Qzv38FMHrH2eCnxgb8STMSJ7dgQ",
+        "source_sha256": "d4930d36728e72e52e738c742df1831d48cd8d90568c8efc459254285a389bf8",
+        "target_digest": "180bb290c88323642a4e4b1dfe05b46235bd97c99b4ff9ae90b633dfee9af053"
+      },
       "source": {
         "authors": [
           "Y. Alavi",
@@ -37,7 +61,7 @@
         "revision": "88edaa2e413ea01d5398d8920df0978a4f87ca9f",
         "sha256": "d4930d36728e72e52e738c742df1831d48cd8d90568c8efc459254285a389bf8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "180bb290c88323642a4e4b1dfe05b46235bd97c99b4ff9ae90b633dfee9af053"
     }
   }

@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite simple tree $T$",
+      "id": "finite-tree-domain",
+      "lean_fragment": "∀ (n : ℕ) (T : SimpleGraph (Fin n)) [DecidableRel T.Adj],\n    T.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tree is a nonempty connected acyclic simple undirected graph.",
+      "id": "tree-hypothesis",
+      "lean_fragment": "T.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_k(T)$ count the independent sets of $k$ vertices in $T$, including $a_0(T)=1$.",
+      "id": "coefficient-count",
+      "lean_fragment": "let a : ℕ → ℕ := fun k => (T.indepSetFinset k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The independence number $\\alpha(T)$ is the largest size of an independent set, so $I(T;x)=\\sum_{k=0}^{\\alpha(T)}a_k(T)x^k$.",
+      "id": "independence-number",
+      "lean_fragment": "T.indepNum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist an integer $p$ with $0\\le p\\le\\alpha(T)$",
+      "id": "peak-index",
+      "lean_fragment": "∃ p : ℕ, p ≤ T.indepNum ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_k(T)&\\le a_{k+1}(T) && (0\\le k<p),\\\\",
+      "id": "weak-increase",
+      "lean_fragment": "(∀ k : ℕ, k < p → a k ≤ a (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_k(T)&\\ge a_{k+1}(T) && (p\\le k<\\alpha(T)).",
+      "id": "weak-decrease",
+      "lean_fragment": "(∀ k : ℕ, p ≤ k → k < T.indepNum → a (k + 1) ≤ a k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88edaa2e413ea01d5398d8920df0978a4f87ca9f",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses general tree unimodality using exact independent-set counts and the independence number. It fixes the proposition for verification of a proof or disproof.",
+      "credit": "The opening sentence of §1 in arXiv:2603.14204v1 credits Alavi, Malde, Schwenk, and Erdős by citing reference [1], listed on p. 13. Bautista-Ramos, Guillén-Galván, and Gómez-Salgado restate the conjecture and study log-concavity violations.",
+      "motivation": "The conjecture asks whether the number of independent vertex sets in each finite tree is weakly increasing and then weakly decreasing as a function of set size.",
+      "statement": "For every finite simple tree $T$, does there exist an integer $p$ with $0\\le p\\le\\alpha(T)$ such that the following inequalities hold for every integer $k$ in the indicated ranges?\n\n$$\n\\begin{aligned}\na_k(T)&\\le a_{k+1}(T) && (0\\le k<p),\\\\\na_k(T)&\\ge a_{k+1}(T) && (p\\le k<\\alpha(T)).\n\\end{aligned}\n$$",
+      "title": "Alavi–Malde–Schwenk–Erdős conjecture on unimodality of tree independence polynomials"
+    },
+    "zh": {
+      "contribution": "冻结目标用有限简单树的独立集计数及独立数表达一般单峰性猜想，固定了此后证明或否证所针对的数学陈述。",
+      "credit": "arXiv:2603.14204v1 第 1 节首句援引文献 [1]，将猜想归于 Alavi、Malde、Schwenk 和 Erdős，书目见第 13 页。Bautista-Ramos、Guillén-Galván 和 Gómez-Salgado 重述猜想，并在第 4 节研究对数凹性违例。",
+      "motivation": "猜想考察每棵有限树中按集合大小排列的独立顶点集数目，是否在同一个峰值下标之前单调不减并在其后单调不增。",
+      "statement": "对每一棵有限简单树 $T$，是否都存在整数 $p$，满足 $0\\le p\\le\\alpha(T)$，使得下列不等式对各自范围内的每个整数 $k$ 都成立？\n\n$$\n\\begin{aligned}\na_k(T)&\\le a_{k+1}(T) && (0\\le k<p),\\\\\na_k(T)&\\ge a_{k+1}(T) && (p\\le k<\\alpha(T)).\n\\end{aligned}\n$$",
+      "title": "Alavi–Malde–Schwenk–Erdős 的树独立多项式单峰性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063417-8305-AlaviMaldeSchwenkErdosTreeIndependencePolynomialUnimodality",
+  "review_scope": {
+    "boundary_cases": "The empty graph fails the tree predicate. The singleton has coefficients (1, 1). A peak at an endpoint leaves its corresponding comparison range empty.",
+    "correspondence": {
+      "conclusion": "Every such tree has a coefficient index up to which the list is weakly increasing and after which it is weakly decreasing through the degree.",
+      "correspondence": "Lean uses indepSetFinset and its cardinality for the coefficients, indepNum for the degree and one bounded peak for both adjacent comparisons.",
+      "definitions": "The coefficient of x to degree k counts independent vertex sets of size k. The constant coefficient is one and the degree is the independence number.",
+      "hypotheses": "T is finite, simple, undirected, nonempty, connected and acyclic. Relabelling its finite vertex set by Fin n preserves all conditions.",
+      "reviewer": "site-review-IPq4XvBcmOXgTYP4Qzv38FMHrH2eCnxgb8STMSJ7dgQ",
+      "scope": "The frozen target covers the general unimodality conjecture credited to reference [1]. The consecutive violations studied later in the paper concern log-concavity.",
+      "source_statement": "The opening of §1, p. 1 of arXiv:2603.14204v1 recalls the conjecture that independence polynomials of trees are unimodal, citing [1]."
+    },
+    "dependencies": "The Acyclic and Clique Mathlib imports supply tree structure, the independent-set finsets and the independence number.",
+    "domains": "Graphs have vertex type Fin n for arbitrary natural n, and the index and count variables are natural numbers.",
+    "nonvacuity": "Every path with at least one vertex satisfies the tree premise. Relabelling an arbitrary finite tree preserves independent sets and their sizes.",
+    "preparer": "site-publication-88edaa2e413ea01d5398d8920df0978a4f87ca9f",
+    "reviewer": "site-review-IPq4XvBcmOXgTYP4Qzv38FMHrH2eCnxgb8STMSJ7dgQ",
+    "source_sha256": "d4930d36728e72e52e738c742df1831d48cd8d90568c8efc459254285a389bf8",
+    "target_digest": "180bb290c88323642a4e4b1dfe05b46235bd97c99b4ff9ae90b633dfee9af053"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Y. Alavi",
+      "P. J. Malde",
+      "A. J. Schwenk",
+      "P. Erdős"
+    ],
+    "locator": "§1, opening sentence, printed and PDF p. 1, “The conjecture that independence polynomials of trees are unimodal [1]”. The opening paragraph of §2 on p. 1 identifies the degree as the independence number.\n\n第 1 节引言首句，印刷页码和 PDF 页码均为第 1 页。作者在此引用文献 [1] 重述树的独立多项式单峰性猜想。同页第 2 节开头说明多项式的次数等于独立数。",
+    "path": "README.md",
+    "prior_credit": "The preprint attributes the conjecture to Alavi, Malde, Schwenk, and Erdős in reference [1]. Bautista-Ramos, Guillén-Galván, and Gómez-Salgado restate it and give examples of failures of log-concavity in §4. Reference [13] lists a later work on the same conjecture by Ramos and Sun.\n\n预印本将猜想归于文献 [1] 的 Alavi、Malde、Schwenk 和 Erdős。Bautista-Ramos、Guillén-Galván 和 Gómez-Salgado 重述了猜想，并在第 4 节给出对数凹性失效的例子。第 13 页的参考文献 [13] 是 Ramos 和 Sun 后来关于同一猜想的论文。",
+    "revision": "88edaa2e413ea01d5398d8920df0978a4f87ca9f",
+    "sha256": "d4930d36728e72e52e738c742df1831d48cd8d90568c8efc459254285a389bf8"
+  },
+  "source_digest": "d4930d36728e72e52e738c742df1831d48cd8d90568c8efc459254285a389bf8",
+  "sources": {
+    "README.md": {
+      "sha256": "d4930d36728e72e52e738c742df1831d48cd8d90568c8efc459254285a389bf8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (T : SimpleGraph (Fin n)) [DecidableRel T.Adj],\n    T.IsTree →\n      let a : ℕ → ℕ := fun k => (T.indepSetFinset k).card\n      ∃ p : ℕ, p ≤ T.indepNum ∧\n        (∀ k : ℕ, k < p → a k ≤ a (k + 1)) ∧\n        (∀ k : ℕ, p ≤ k → k < T.indepNum → a (k + 1) ≤ a k)\n",
+    "state": "preparing",
+    "target_digest": "180bb290c88323642a4e4b1dfe05b46235bd97c99b4ff9ae90b633dfee9af053"
+  },
+  "target_id": "proposition"
+}
