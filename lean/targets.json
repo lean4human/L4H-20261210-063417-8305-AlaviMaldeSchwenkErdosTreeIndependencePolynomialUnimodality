@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063417-8305-AlaviMaldeSchwenkErdosTreeIndependencePolynomialUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite simple tree $T$, does there exist an integer $p$ with $0\\le p\\le\\alpha(T)$ such that the following inequalities hold for every integer $k$ in the indicated ranges?\n\n$$\n\\begin{aligned}\na_k(T)&\\le a_{k+1}(T) && (0\\le k<p),\\\\\na_k(T)&\\ge a_{k+1}(T) && (p\\le k<\\alpha(T)).\n\\end{aligned}\n$$",
+          "title": "Alavi–Malde–Schwenk–Erdős conjecture on unimodality of tree independence polynomials",
+          "value": "The conjecture asks whether the counts of independent vertex sets, ordered by size, are weakly increasing up to some index and weakly decreasing thereafter in every finite tree."
+        },
+        "zh": {
+          "statement": "对每一棵有限简单树 $T$，是否都存在整数 $p$，满足 $0\\le p\\le\\alpha(T)$，使得下列不等式对各自范围内的每个整数 $k$ 都成立？\n\n$$\n\\begin{aligned}\na_k(T)&\\le a_{k+1}(T) && (0\\le k<p),\\\\\na_k(T)&\\ge a_{k+1}(T) && (p\\le k<\\alpha(T)).\n\\end{aligned}\n$$",
+          "title": "Alavi–Malde–Schwenk–Erdős 的树独立多项式单峰性猜想",
+          "value": "猜想问的是，每一棵有限树的独立顶点集计数按集合大小排列后，是否在某个下标之前单调不减、之后单调不增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Y. Alavi",
+          "P. J. Malde",
+          "A. J. Schwenk",
+          "P. Erdős"
+        ],
+        "locator": "§1, opening sentence, printed and PDF p. 1, “The conjecture that independence polynomials of trees are unimodal [1]”. The opening paragraph of §2 on p. 1 identifies the degree as the independence number.\n\n第 1 节引言首句，印刷页码和 PDF 页码均为第 1 页。作者在此引用文献 [1] 重述树的独立多项式单峰性猜想。同页第 2 节开头说明多项式的次数等于独立数。",
+        "path": "README.md",
+        "prior_credit": "The preprint attributes the conjecture to Alavi, Malde, Schwenk, and Erdős in reference [1]. Bautista-Ramos, Guillén-Galván, and Gómez-Salgado restate it and give examples of failures of log-concavity in §4. Reference [13] lists a later work on the same conjecture by Ramos and Sun.\n\n预印本将猜想归于文献 [1] 的 Alavi、Malde、Schwenk 和 Erdős。Bautista-Ramos、Guillén-Galván 和 Gómez-Salgado 重述了猜想，并在第 4 节给出对数凹性失效的例子。第 13 页的参考文献 [13] 是 Ramos 和 Sun 后来关于同一猜想的论文。",
+        "revision": "88edaa2e413ea01d5398d8920df0978a4f87ca9f",
+        "sha256": "d4930d36728e72e52e738c742df1831d48cd8d90568c8efc459254285a389bf8"
+      },
+      "state": "preparing",
+      "target_digest": "180bb290c88323642a4e4b1dfe05b46235bd97c99b4ff9ae90b633dfee9af053"
+    }
+  }
 }
